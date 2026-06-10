@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>给宝宝的小小空间 🌙</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, Arial;
+    background: linear-gradient(180deg, #0b1020, #1a1f3a);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+.card {
+    width: 92%;
+    max-width: 520px;
+    background: rgba(255,255,255,0.06);
+    padding: 28px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    backdrop-filter: blur(10px);
+}
+
+.page { display: none; }
+.active { display: block; }
+
+.btn {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 18px;
+    font-size: 16px;
+    margin: 10px;
+    cursor: pointer;
+}
+
+.yes {
+    background: #ff6fa5;
+    color: white;
+}
+
+.no {
+    background: #444;
+    color: white;
+}
+
+.typing {
+    text-align: left;
+    white-space: pre-line;
+    line-height: 1.6;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<!-- PAGE 1 -->
+<div class="page active" id="p1">
+    <h1>🌙 宝宝</h1>
+    <p>如果你今天有点累 / 不开心<br>可以让我陪你一下吗？</p>
+    <button class="btn yes" onclick="go(2)">可以</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="p2">
+    <h2>轻轻问你</h2>
+    <p>你现在想被温柔对待一点吗？</p>
+    <button class="btn yes" onclick="setState('yes1');go(3)">想</button>
+    <button class="btn no" onclick="setState('no1');go(3)">还好</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="p3">
+    <h2>再问一句</h2>
+    <p>有人陪着，会不会好一点？</p>
+    <button class="btn yes" onclick="setState('yes2');go(4)">会</button>
+    <button class="btn no" onclick="setState('no2');go(4)">可能吧</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="p4">
+    <h2>最后</h2>
+    <p>让我跟你说一些话</p>
+    <button class="btn yes" onclick="startTyping()">听</button>
+
+    <div class="typing" id="typing"></div>
+</div>
+
+</div>
+
+<script>
+
+let feeling = {
+    company: false
+};
+
+function setState(v){
+    if(v === "yes1" || v === "yes2"){
+        feeling.company = true;
+    }
+}
+
+function go(p) {
+    document.querySelectorAll(".page").forEach(x => x.classList.remove("active"));
+    document.getElementById("p" + p).classList.add("active");
+}
+
+/* 🌙 IMPROVED TYPING */
+function startTyping() {
+
+    let textBase = `
+你不用一直撑着。
+
+累了就停一下，没关系的。
+
+你已经做得很好了。
+
+我不会觉得你麻烦，也不会觉得你不够好。
+
+我只是希望你今天能轻松一点。
+
+慢慢来。
+`;
+
+    let extraYes = `
+如果有人陪着你会好一点的话，那我在这里。
+
+你可以找我，不需要想太多。
+
+📞 想打给我也可以
+💬 或者直接说一声
+
+我会在。
+`;
+
+    let extraNo = `
+如果你现在只想安静一下，也没关系。
+
+我不会打扰你。
+
+但你要记得，你不是一个人。
+`;
+
+    let ending = `
+❤️ 我喜欢你。
+❤️ 我爱你。
+`;
+
+    let finalText = textBase + (feeling.company ? extraYes : extraNo) + ending;
+
+    const el = document.getElementById("typing");
+    el.innerHTML = "";
+
+    let i = 0;
+
+    function type() {
+        if (i < finalText.length) {
+
+            el.innerHTML += finalText[i];
+
+            let delay = 12; // base speed
+
+            // natural slow down on punctuation
+            if (["。", "，", ".", ",", "！", "？"].includes(finalText[i])) {
+                delay = 120;
+            }
+
+            i++;
+            setTimeout(type, delay);
+        }
+    }
+
+    type();
+}
+
+</script>
+
+</body>
+</html>
